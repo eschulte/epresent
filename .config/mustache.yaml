@@ -1,0 +1,12 @@
+{
+  project:
+    {
+      description: "Simple presentation mode for Emacs Org-mode.",
+      name: "epresent",
+      owner: "eschulte",
+      repo: "epresent",
+      summary: "Simple presentation mode for Emacs Org-mode",
+      version: "0.1",
+    },
+  type: { name: "emacs-lisp" },
+}

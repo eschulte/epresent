@@ -1,0 +1,12 @@
+;; -*- mode: emacs-lisp; lexical-binding: t; -*-
+
+(require 'eldev)
+
+(setq
+  ;; run all linters by default
+  eldev-lint-default t
+  ;; and disable the ‘elisp-lint’ validators that are already covered by
+  ;; ‘eldev-lint’ (see ‘eldev-linter-elisp’).
+  elisp-lint-ignored-validators '("checkdoc" "package-lint"))
+
+(eldev-use-plugin 'autoloads)

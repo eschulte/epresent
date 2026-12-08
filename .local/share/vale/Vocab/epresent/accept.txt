@@ -1,0 +1,7 @@
+direnv
+formatter
+[Nn]ix
+Pfeil
+ShellCheck
+Schulte
+Eldev
