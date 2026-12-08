@@ -1,4 +1,4 @@
-;;; epresent.el --- Simple presentation mode for Emacs Org-mode
+;;; epresent.el --- Simple presentation mode for Emacs Org-mode  -*- lexical-binding: t; -*-
 
 ;; Copyright (C) 2008 Tom Tromey <tromey@redhat.com>
 ;;               2010 Eric Schulte <schulte.eric@gmail.com>
@@ -68,10 +68,6 @@
   :group 'epresent)
 (defface epresent-bullet-face '((t))
   "Face used for bullets during the presentation."
-  :group 'epresent)
-
-(defface epresent-hidden-face '((t :invisible t))
-  "Face used for hidden elements during the presentation."
   :group 'epresent)
 
 (defvar epresent--frame nil
@@ -498,7 +494,7 @@ If nil then source blocks are initially hidden on slide change."
           (toggle))))
     (redraw-display)))
 
-(defun epresent-toggle-hide-src-block (&optional arg)
+(defun epresent-toggle-hide-src-block (&optional _arg)
   (interactive "P")
   (epresent-toggle-hide-src-blocks t))
 
@@ -555,40 +551,40 @@ If nil then source blocks are initially hidden on slide change."
     ;; and add h and l for previous and next page respectively
     (if (bound-and-true-p evil-mode)
       (progn
-        (evil-define-key 'normal map "j" 'scroll-up)
-        (evil-define-key 'normal map [down] 'scroll-up)
-        (evil-define-key 'normal map "k" 'scroll-down)
-        (evil-define-key 'normal map [up] 'scroll-down)
+        (evil-define-key* 'normal map "j" 'scroll-up)
+        (evil-define-key* 'normal map [down] 'scroll-up)
+        (evil-define-key* 'normal map "k" 'scroll-down)
+        (evil-define-key* 'normal map [up] 'scroll-down)
 
-        (evil-define-key 'normal map " " 'epresent-next-page)
-        (evil-define-key 'normal map "n" 'epresent-next-page)
-        (evil-define-key 'normal map "l" 'epresent-next-page)
-        (evil-define-key 'normal map "f" 'epresent-next-page)
-        (evil-define-key 'normal map [right] 'epresent-next-page)
-        (evil-define-key 'normal map [next] 'epresent-next-page)
+        (evil-define-key* 'normal map " " 'epresent-next-page)
+        (evil-define-key* 'normal map "n" 'epresent-next-page)
+        (evil-define-key* 'normal map "l" 'epresent-next-page)
+        (evil-define-key* 'normal map "f" 'epresent-next-page)
+        (evil-define-key* 'normal map [right] 'epresent-next-page)
+        (evil-define-key* 'normal map [next] 'epresent-next-page)
 
-        (evil-define-key 'normal map "p" 'epresent-previous-page)
-        (evil-define-key 'normal map "b" 'epresent-previous-page)
-        (evil-define-key 'normal map "h" 'epresent-previous-page)
-        (evil-define-key 'normal map [left] 'epresent-previous-page)
-        (evil-define-key 'normal map [prior] 'epresent-previous-page)
-        (evil-define-key 'normal map [backspace] 'epresent-previous-page)
+        (evil-define-key* 'normal map "p" 'epresent-previous-page)
+        (evil-define-key* 'normal map "b" 'epresent-previous-page)
+        (evil-define-key* 'normal map "h" 'epresent-previous-page)
+        (evil-define-key* 'normal map [left] 'epresent-previous-page)
+        (evil-define-key* 'normal map [prior] 'epresent-previous-page)
+        (evil-define-key* 'normal map [backspace] 'epresent-previous-page)
 
-        (evil-define-key 'normal map "v" 'epresent-jump-to-page)
+        (evil-define-key* 'normal map "v" 'epresent-jump-to-page)
 
-        (evil-define-key 'normal map "c" 'epresent-next-src-block)
-        (evil-define-key 'normal map "C" 'epresent-next-src-block)
-        (evil-define-key 'normal map "e" 'org-edit-src-code)
-        (evil-define-key 'normal map [f5] 'epresent-edit-text) ; Another [f5] exits edit mode.
-        (evil-define-key 'normal map "x" 'epresent-execute-src-block)
+        (evil-define-key* 'normal map "c" 'epresent-next-src-block)
+        (evil-define-key* 'normal map "C" 'epresent-next-src-block)
+        (evil-define-key* 'normal map "e" 'org-edit-src-code)
+        (evil-define-key* 'normal map [f5] 'epresent-edit-text) ; Another [f5] exits edit mode.
+        (evil-define-key* 'normal map "x" 'epresent-execute-src-block)
 
-        (evil-define-key 'normal map "q" 'epresent-quit)
-        (evil-define-key 'normal map "s" 'epresent-toggle-hide-src-blocks)
-        (evil-define-key 'normal map "S" 'epresent-toggle-hide-src-block)
-        (evil-define-key 'normal map "1" 'epresent-top)
-        (evil-define-key 'normal map "t" 'epresent-top)
-        (evil-define-key 'normal map "a" 'epresent-increase-inner-border)
-        (evil-define-key 'normal map ";" 'epresent-decrease-inner-border)))
+        (evil-define-key* 'normal map "q" 'epresent-quit)
+        (evil-define-key* 'normal map "s" 'epresent-toggle-hide-src-blocks)
+        (evil-define-key* 'normal map "S" 'epresent-toggle-hide-src-block)
+        (evil-define-key* 'normal map "1" 'epresent-top)
+        (evil-define-key* 'normal map "t" 'epresent-top)
+        (evil-define-key* 'normal map "a" 'epresent-increase-inner-border)
+        (evil-define-key* 'normal map ";" 'epresent-decrease-inner-border)))
 
     map)
   "Local keymap for EPresent display mode.")
@@ -623,7 +619,8 @@ If nil then source blocks are initially hidden on slide change."
   ;; fontify the buffer
   (add-to-invisibility-spec '(epresent-hide))
   ;; remove flyspell overlays
-  (flyspell-mode-off)
+  (when (bound-and-true-p flyspell-mode)
+    (flyspell-mode -1))
   (epresent-fontify))
 
 (defvar epresent-edit-map (let ((map (copy-keymap org-mode-map)))
@@ -631,12 +628,11 @@ If nil then source blocks are initially hidden on slide change."
                             map)
   "Local keymap for editing EPresent presentations.")
 
-(defun epresent-edit-text (&optional arg)
+(defun epresent-edit-text (&optional _arg)
   "Write in EPresent presentation."
   (interactive "p")
   (when epresent--org-file (setq epresent--possibly-modified t))
-  (lexical-let
-      ((prior-cursor-type (cdr (assoc 'cursor-type (frame-parameters)))))
+  (let ((prior-cursor-type (cdr (assoc 'cursor-type (frame-parameters)))))
     (set-frame-parameter nil 'cursor-type t)
     (use-local-map epresent-edit-map)
     (set-transient-map
@@ -657,11 +653,10 @@ If nil then source blocks are initially hidden on slide change."
   (when (and (or (> (point-min) (save-restriction (widen) (point-min)))
                  (< (point-max) (save-restriction (widen) (point-max))))
              (save-excursion (goto-char (point-min)) (org-at-heading-p)))
-    (let ((title (nth 4 (org-heading-components))))
-      (setq epresent--org-restriction (list (point-min) (point-max)))
-      (require 'ox-org)
-      (setq epresent--org-file (org-org-export-to-org nil 'subtree))
-      (find-file epresent--org-file)))
+    (setq epresent--org-restriction (list (point-min) (point-max)))
+    (require 'ox-org)
+    (setq epresent--org-file (org-org-export-to-org nil 'subtree))
+    (find-file epresent--org-file))
   (setq epresent-frame-level (epresent-get-frame-level))
   (epresent--get-frame)
   (epresent-mode)
