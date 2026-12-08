@@ -1,12 +1,20 @@
 #+TITLE: epresent.el
 
+#+ATTR_HTML: :alt Nix CI
+[[https://nix-ci.com/gh:sellout:epresent][https://nix-ci.com/badge/gh:sellout:epresent]]
+#+ATTR_HTML: :alt Packaging status
+[[https://repology.org/project/emacs:epresent/versions][https://repology.org/badge/tiny-repos/emacs:epresent.svg]]
+#+ATTR_HTML: :alt Latest packaged versions
+[[https://repology.org/project/emacs:epresent/versions][https://repology.org/badge/latest-versions/emacs:epresent.svg]]
 [[https://melpa.org/#/epresent][file:https://melpa.org/packages/epresent-badge.svg]]
+#+ATTR_HTML: :alt Project Manager
+[[https://sellout.github.io/project-manager/][https://img.shields.io/badge/%20-Project%20Manager-%235277C3?logo=nixos&labelColor=%23cccccc]]
 
 /Simple presentation mode for Emacs Org-mode/
 
 * Install
 
-Just install =epresent= from melpa repositery.
+Just install =epresent= from MELPA repository.
 
 * Usage
 
@@ -18,3 +26,25 @@ Just install =epresent= from melpa repositery.
   =e= to edit them, =x= to make it run,
   and =s= / =S= to toggle their visibility
 - quit with =q=
+
+* development environment
+
+We recommend the following steps to make working in this repository easier.
+
+** ~direnv allow~
+
+This command ensures that any work you do within this repository happens within a consistent reproducible environment. That environment provides various debugging tools, etc. When you leave this directory, you leave that environment behind, so it doesn’t impact anything else on your system.
+
+** ~git config --local include.path ../.local/share/git/config~
+
+This applies our repository-specific Git configuration to ~git~ commands run against this repository. It’s lightweight (you should definitely look at it before applying this command) – it does things like telling ~git blame~ to ignore formatting-only commits.
+
+* building
+
+** preferred
+
+Especially if you are unfamiliar with the Emacs ecosystem, there is a flake-based Nix build.
+
+** traditional
+
+This project offers an [[https://doublep.github.io/eldev/][Eldev]] build.
