@@ -14,7 +14,7 @@
 
 * Install
 
-Just install =epresent= from melpa repositery.
+Just install =epresent= from MELPA repository.
 
 * Usage
 

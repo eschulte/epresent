@@ -9,4 +9,25 @@
   ;; ‘eldev-lint’ (see ‘eldev-linter-elisp’).
   elisp-lint-ignored-validators '("checkdoc" "package-lint"))
 
+(eval-after-load 'byte-compile
+  '(setf
+     ;; When the minimum supported dependency version gets to the mentioned
+     ;; version below, we can remove that function from the list.
+     byte-compile-not-obsolete-funcs
+     '( ;; Emacs 25.1
+        hide-body
+        show-all
+        ;; Org 9.3
+        org-remove-latex-fragment-image-overlays
+        ;; Org 9.4
+        org-get-last-sibling
+        ;; Org 9.6
+        org-show-subtree
+        ;; Org 9.8
+        org-display-inline-images
+        org-remove-inline-images)))
+
+;; Evil is an optional dependency, needed only by `epresent-evil.el`.
+(eldev-add-extra-dependencies '(build lint test) 'evil)
+
 (eldev-use-plugin 'autoloads)
